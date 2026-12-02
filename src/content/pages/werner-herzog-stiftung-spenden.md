@@ -13,13 +13,6 @@ donation:
   cardUrl: "https://www.paypal.com/donate/?hosted_button_id=ZVPNSVRAV8P26"
   # cardLabel: Donate by credit card
 
-  # Bank transfer
-  accountHolder: Werner Herzog Stiftung
-  iban: ""
-  bic: ""
-  bank: ""
-  reference: Donation Werner Herzog Foundation
-
   # Cash: where and when cash donations are accepted, e.g. a donation box at the
   # Foundation's events at the Filmmuseum München. Leave empty to hide.
   cash: "Filmmuseum München, St.-Jakobs-Platz 1, 80331 München, Germany."
