@@ -14,6 +14,8 @@ export const site = {
     text: 'Preservation, conservation and distribution of the cultural heritage of the cinematic and literary works of Werner Herzog for the general public in behoof of science, art and culture.',
     button: { label: 'More about the Foundation', href: '/werner-herzog-stiftung-zweck/' },
   },
+  /** E-mail address for the "Send E-Mail" button on the Contact page. */
+  contactEmail: '',
   languages: [
     { label: 'DE', href: '/de/' },
     { label: 'EN', href: '/' },
@@ -59,14 +61,13 @@ export const nav: NavItem[] = [
 /**
  * Subpages. Their content was not in the saved homepage, so each one
  * renders a placeholder until src/content/pages/<slug>.md exists (see README).
- * The News page (src/content/news/) and the Award pages (src/content/awards/)
- * have their own templates and are not listed here.
+ * The News page (src/content/news/), the Award pages (src/content/awards/) and the
+ * Governing Body (src/content/board.yaml) have their own templates and are not listed here.
  * Slugs match the current site's URLs (without .html).
  */
 export const subpages: { slug: string; title: string }[] = [
   { slug: 'werner-herzog-stiftung-stifter', title: 'The Founder' },
   { slug: 'werner-herzog-stiftung-zweck', title: 'Purpose' },
-  { slug: 'werner-herzog-stiftung-organe', title: 'Governing Body' },
   { slug: 'werner-herzog-stiftung-gemeinnuetzigkeit', title: 'Civil-law Foundation with Legal Capacity' },
   { slug: 'werner-herzog-stiftung-partner-filmmuseum', title: 'Film Archive Munich' },
   { slug: 'werner-herzog-stiftung-partner-kinemathek', title: 'Stiftung Deutsche Kinemathek' },

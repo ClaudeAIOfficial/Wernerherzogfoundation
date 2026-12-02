@@ -1,0 +1,63 @@
+# Governing Body of the Werner Herzog Foundation.
+# group: chair (shown large on top) | trustees (Board of Trustees grid) | executive (Executive Board)
+# order: position within the group. Photos live in public/images/board/.
+- id: werner-herzog
+  name: Werner Herzog
+  role: Chairman of the board
+  group: chair
+  order: 1
+  photo: /images/board/werner-herzog.jpg
+  link: /werner-herzog-stiftung-stifter/
+- id: dr-heiner-koester
+  name: Dr. Heiner Köster
+  role: Co-Chairman of the board
+  group: trustees
+  order: 1
+  photo: /images/board/dr-heiner-koester.jpg
+- id: lucki-stipetic
+  name: Hartwolf (Lucki) Stipetic
+  group: trustees
+  order: 2
+  photo: /images/board/hartwolf-stipetic.jpg
+- id: stefan-droessler
+  name: Stefan Drößler
+  group: trustees
+  order: 3
+  photo: /images/board/stefan-droessler.jpg
+- id: rudolph-herzog
+  name: Rudolph Herzog
+  group: trustees
+  order: 4
+  photo: /images/board/rudolph-herzog.jpg
+- id: hanna-mattes
+  name: Hanna Mattes
+  group: trustees
+  order: 5
+  photo: /images/board/hanna-mattes.jpg
+- id: simon-herzog
+  name: Simon Herzog
+  group: trustees
+  order: 6
+  photo: /images/board/simon-herzog.jpg
+- id: heleen-gerritsen
+  name: Heleen Gerritsen
+  group: trustees
+  order: 7
+  photo: /images/board/heleen-gerritsen.jpg
+- id: marek-wiechers
+  name: Marek Wiechers
+  group: trustees
+  order: 8
+  photo: /images/board/marek-wiechers.jpg
+- id: lena-herzog
+  name: Lena Herzog
+  role: Executive Chairwoman
+  group: executive
+  order: 1
+  photo: /images/board/lena-herzog.jpg
+- id: sungji-oh
+  name: Sungji Oh
+  role: Deputy Chairwoman
+  group: executive
+  order: 2
+  photo: /images/board/sungji-oh.jpg

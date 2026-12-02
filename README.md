@@ -22,6 +22,8 @@ npm run preview   # serve dist/ locally
 | Foundation news (one file each) | `src/content/news/*.md` |
 | Film Award winners (one file per year) | `src/content/awards/<year>.md` |
 | Award page intro text | `src/content/pages/werner-herzog-stiftung-filmpreis.md` |
+| Governing Body (names, roles, photos, order) | `src/content/board.yaml`, photos in `public/images/board/` |
+| Contact e-mail for the "Send E-Mail" button | `contactEmail` in `src/data/site.ts` |
 | Layout (header, background, menu, footer) | `src/layouts/Base.astro`, `src/components/` |
 | Homepage | `src/pages/index.astro` |
 | News page | `src/pages/werner-herzog-stiftung-news.astro` (automatic) |
@@ -43,6 +45,11 @@ title: Purpose   # optional, overrides the title in site.ts
 
 Text in **Markdown** or HTML…
 ```
+
+Optional frontmatter: `subtitle` (bold second heading), `topButton: true` (adds the
+"Top" button), `hideTitle: true`, and `layout: sections` for pages made of full-width
+bands (white and grey). With `layout: sections` the body contains its own
+`<div class="container">` blocks; see the Founder and Purpose pages for examples.
 
 To add a new subpage, add `{ slug, title }` to `subpages` in `src/data/site.ts`,
 then link to `/<slug>/` from the menu (`nav`) or anywhere else.
@@ -99,7 +106,15 @@ a placeholder note.
 
 ## Not migrated yet
 
-Done: homepage and Award page (all winners 2016–2026 with photos).
+Done: homepage, Founder, Purpose, Governing Body, Civil-law Foundation, Award
+(2016–2026), both Partner pages and Contact.
 
-Still placeholders: the other subpages, the text of the eleven award-year pages,
-and the German version (`/de/`).
+Still to do:
+- News (the screenshots were too small to read)
+- Impressum and Datenschutz
+- profile texts of the board members and text of the award-year pages
+- the contact e-mail address (`contactEmail` in `src/data/site.ts`)
+- the German version (`/de/`)
+
+The board photos were cut from screenshots of the live site. Replace them with the
+original files from the client when available (same file names in `public/images/board/`).

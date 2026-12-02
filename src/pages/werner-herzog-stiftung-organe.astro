@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TopButton from '../components/TopButton.astro';
+
+const all = (await getCollection('board')).sort((a, b) => a.data.order - b.data.order);
+const chair = all.filter((p) => p.data.group === 'chair');
+const trustees = all.filter((p) => p.data.group === 'trustees');
+const executive = all.filter((p) => p.data.group === 'executive');
+const href = (p: (typeof all)[number]) => p.data.link ?? `/werner-herzog-stiftung-organe-${p.id}/`;
+---
+<Base title="Governing Body">
+  <div class="container">
+    <div class="grid-wrapper">
+      <div class="grid-1-1 center">
+        <div class="pad">
+          <h1>Governing Body</h1>
+          <h2>Board of Trustees</h2>
+        </div>
+      </div>
+      <div class="nofloat"></div>
+      {chair.map((p) => (
+        <div class="grid-1-1 center">
+          <div class="pad board-person board-chair">
+            <a href={href(p)}><img src={p.data.photo} alt={p.data.name} /></a>
+            <p class="small-font"><a href={href(p)}>{p.data.name}</a>{p.data.role && <Fragment><br />({p.data.role})</Fragment>}</p>
+          </div>
+        </div>
+      ))}
+      <div class="nofloat"></div>
+      <div class="board-grid">
+        {trustees.map((p) => (
+          <div class="board-person">
+            <a href={href(p)}><img src={p.data.photo} alt={p.data.name} /></a>
+            <p class="small-font"><a href={href(p)}>{p.data.name}</a>{p.data.role && <Fragment><br />({p.data.role})</Fragment>}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="container color">
+    <div class="grid-wrapper">
+      <div class="grid-1-1 center">
+        <div class="pad" style="padding-bottom:0px;"><h2>Executive Board</h2></div>
+      </div>
+      <div class="nofloat"></div>
+      <div class="board-grid board-grid--center">
+        {executive.map((p) => (
+          <div class="board-person">
+            <a href={href(p)}><img src={p.data.photo} alt={p.data.name} /></a>
+            <p class="small-font"><a href={href(p)}>{p.data.name}</a>{p.data.role && <Fragment><br />({p.data.role})</Fragment>}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <TopButton />
+</Base>

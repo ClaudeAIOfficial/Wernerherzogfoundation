@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { subpages } from '../data/site';
+import TopButton from '../components/TopButton.astro';
+import { site, subpages } from '../data/site';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -12,26 +13,37 @@ export async function getStaticPaths() {
 }
 
 const { meta, entry } = Astro.props;
-const title = entry?.data.title ?? meta.title;
+const data = entry?.data;
+const title = data?.title ?? meta.title;
 const Content = entry ? (await render(entry)).Content : null;
+const isContact = meta.slug === 'werner-herzog-stiftung-kontakt';
 ---
 <Base title={title}>
-  <div class="container">
-    <div class="grid-wrapper">
-      <div class="grid-1-1 center">
-        <div class="pad content">
-          <h1>{title}</h1>
-          {Content ? (
-            <Content />
-          ) : (
-            <p class="placeholder-note">
-              Content for this page has not been migrated yet.
-              Add it in <code>src/content/pages/{meta.slug}.md</code>.
-            </p>
-          )}
+  {data?.layout === 'sections' && Content ? (
+    <Content />
+  ) : (
+    <div class="container">
+      <div class="grid-wrapper">
+        <div class="grid-1-1 center">
+          <div class="pad content">
+            {!data?.hideTitle && <h1>{title}</h1>}
+            {data?.subtitle && <h2>{data.subtitle}</h2>}
+            {Content ? (
+              <Content />
+            ) : (
+              <p class="placeholder-note">
+                Content for this page has not been migrated yet.
+                Add it in <code>src/content/pages/{meta.slug}.md</code>.
+              </p>
+            )}
+            {isContact && site.contactEmail && (
+              <p><a href={`mailto:${site.contactEmail}`} class="button">Send E-Mail</a></p>
+            )}
+          </div>
         </div>
+        <div class="nofloat"></div>
       </div>
-      <div class="nofloat"></div>
     </div>
-  </div>
+  )}
+  {data?.topButton && <TopButton />}
 </Base>

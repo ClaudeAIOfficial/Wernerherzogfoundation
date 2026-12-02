@@ -12,3 +12,14 @@ html { scroll-behavior: smooth; }
 .award-pair { display: inline-block; font-size: 11px; margin-right: 30px; }
 .award-pair:last-child { margin-right: 0; }
 .award-pair img { height: 150px; width: auto; margin: 0; }
+
+/* Governing Body */
+.board-grid { display: flex; flex-wrap: wrap; }
+.board-grid--center { justify-content: center; }
+.board-person { width: 25%; box-sizing: border-box; padding: 20px 10px; text-align: center; }
+.board-person img { width: 100%; height: auto; display: block; }
+.board-person p { text-align: center !important; margin-top: 10px; }
+.board-person a { text-decoration: underline; }
+.board-chair img { width: 22%; min-width: 200px; margin: 0 auto; }
+.board-chair { width: 100%; }
+.board-profile-img { width: 300px; max-width: 100%; }

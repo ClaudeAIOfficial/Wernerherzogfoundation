@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+// Profile pages for board members (the Founder links to his own page instead).
+export async function getStaticPaths() {
+  const board = await getCollection('board');
+  return board.filter((p) => !p.data.link).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={p.data.name}>
+  <div class="container">
+    <div class="grid-wrapper">
+      <div class="grid-1-1 center">
+        <div class="pad content">
+          <h1>{p.data.name}</h1>
+          {p.data.role && <h2>{p.data.role}</h2>}
+          <p><img src={p.data.photo} alt={p.data.name} class="board-profile-img" /></p>
+          <p class="placeholder-note">The profile text has not been migrated yet.</p>
+          <p><a href="/werner-herzog-stiftung-organe/" class="button">Governing Body</a></p>
+        </div>
+      </div>
+      <div class="nofloat"></div>
+    </div>
+  </div>
+</Base>

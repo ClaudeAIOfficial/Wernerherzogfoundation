@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
@@ -27,6 +27,34 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string().optional(),
+    /** Second heading under the title (with the small figure above it). */
+    subtitle: z.string().optional(),
+    /**
+     * "sections": the body brings its own full-width <div class="container">
+     * sections (e.g. a white and a grey band) and the title is part of the body.
+     */
+    layout: z.enum(['default', 'sections']).default('default'),
+    /** Show the "Top" button at the end of the page. */
+    topButton: z.boolean().default(false),
+    /** Hide the page title (the live Contact page has none). */
+    hideTitle: z.boolean().default(false),
+  }),
+});
+
+/**
+ * Governing Body: src/content/board.yaml. One entry per person; the page and
+ * each person's profile page (/werner-herzog-stiftung-organe-<id>/) are built from it.
+ */
+const board = defineCollection({
+  loader: file('src/content/board.yaml'),
+  schema: z.object({
+    name: z.string(),
+    role: z.string().optional(),
+    group: z.enum(['chair', 'trustees', 'executive']),
+    order: z.number(),
+    photo: z.string(),
+    /** Link the name somewhere else instead of a profile page (e.g. the Founder page). */
+    link: z.string().optional(),
   }),
 });
 
@@ -47,4 +75,4 @@ const awards = defineCollection({
   }),
 });
 
-export const collections = { news, pages, awards };
+export const collections = { news, pages, awards, board };
