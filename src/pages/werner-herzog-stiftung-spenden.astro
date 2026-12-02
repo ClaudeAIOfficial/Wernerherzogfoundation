@@ -29,7 +29,7 @@ const nothing = !showCard && !showCash && !showCrypto;
           <div class="donate-title-wrap">
             <h1 class="donate-title">
               <img src="/images/donate-penguin.webp" class="donate-mascot" alt="" aria-hidden="true" width="126" height="164" />
-              {data.title}
+              <span class="donate-title-text">{data.title}</span>
             </h1>
           </div>
           {data.subtitle && <h2>{data.subtitle}</h2>}
@@ -97,36 +97,44 @@ const nothing = !showCard && !showCash && !showCrypto;
 
 
   <style>
+    /* Keep the penguin centered on top of the Donate title, never beside it. */
     .donate-title-wrap {
-      padding-top: 85px;
+      padding-top: 40px;
       text-align: center;
     }
     .donate-title {
-      display: inline-block;
+      display: inline-flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       position: relative;
-      isolation: isolate;
+      margin: 0 0 10px !important;
+      line-height: 1;
+      text-align: center !important;
     }
-    .donate-mascot {
-      position: absolute;
-      width: 126px;
-      height: 164px;
-      max-width: none;
-      margin: 0 !important;
-      padding: 0;
+    .donate-title-text {
       display: block;
-      left: -100px;
-      bottom: -7px;
+      line-height: 1.1;
+      position: relative;
       z-index: 1;
+    }
+    .donate-title img.donate-mascot {
+      position: static !important;
+      display: block !important;
+      width: 126px !important;
+      height: 164px !important;
+      max-width: none !important;
+      margin: 0 auto -12px !important;
+      padding: 0 !important;
       object-fit: contain;
       pointer-events: none;
     }
     @media (max-width: 600px) {
-      .donate-title-wrap { padding-top: 70px; }
-      .donate-mascot {
-        width: 91px;
-        height: 118px;
-        left: -71px;
-        bottom: -5px;
+      .donate-title-wrap { padding-top: 25px; }
+      .donate-title img.donate-mascot {
+        width: 100px !important;
+        height: 130px !important;
+        margin-bottom: -10px !important;
       }
     }
   </style>
