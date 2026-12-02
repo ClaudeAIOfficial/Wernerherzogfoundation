@@ -18,9 +18,9 @@ const Content = entry ? (await render(entry)).Content : null;
 <Base title={title}>
   <div class="container">
     <div class="grid-wrapper">
-      <div class="grid-1-1">
+      <div class="grid-1-1 center">
         <div class="pad content">
-          <h2>{title}</h2>
+          <h1>{title}</h1>
           {Content ? (
             <Content />
           ) : (

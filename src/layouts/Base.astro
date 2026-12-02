@@ -43,12 +43,16 @@ const pageTitle = title ? `${title} | ${site.title}` : site.title;
           <div class="grid-1-1">
             <div class="logo white">
               <a href="/"><h1>Werner Herzog<br /><b>Foundation</b></h1></a>
-              <br />
-              <p>
-                {site.languages.map((l, i) => (
-                  <Fragment>{i > 0 && ' | '}<a href={l.href}>{l.label}</a></Fragment>
-                ))}
-              </p>
+              {home && (
+                <Fragment>
+                  <br />
+                  <p>
+                    {site.languages.map((l, i) => (
+                      <Fragment>{i > 0 && ' | '}<a href={l.href}>{l.label}</a></Fragment>
+                    ))}
+                  </p>
+                </Fragment>
+              )}
             </div>
           </div>
           <div class="nofloat"></div>
@@ -57,7 +61,7 @@ const pageTitle = title ? `${title} | ${site.title}` : site.title;
       <div class="container">
         <div class="grid-wrapper">
           <div class="grid-1-1">
-            <div class="pad"><Navigation /></div>
+            <div class="pad"><Navigation intro={home} /></div>
           </div>
           <div class="nofloat"></div>
         </div>
