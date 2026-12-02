@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { subpages } from '../data/site';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return subpages.map((p) => ({
+    params: { slug: p.slug },
+    props: { meta: p, entry: pages.find((e) => e.id === p.slug) },
+  }));
+}
+
+const { meta, entry } = Astro.props;
+const title = entry?.data.title ?? meta.title;
+const Content = entry ? (await render(entry)).Content : null;
+---
+<Base title={title}>
+  <div class="container">
+    <div class="grid-wrapper">
+      <div class="grid-1-1">
+        <div class="pad content">
+          <h2>{title}</h2>
+          {Content ? (
+            <Content />
+          ) : (
+            <p class="placeholder-note">
+              Content for this page has not been migrated yet.
+              Add it in <code>src/content/pages/{meta.slug}.md</code>.
+            </p>
+          )}
+        </div>
+      </div>
+      <div class="nofloat"></div>
+    </div>
+  </div>
+</Base>

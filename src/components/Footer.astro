@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+const { footer } = site;
+---
+<div class="container center">
+  <div class="grid-wrapper">
+    <div class="grid-1-1">
+      <div class="pad">
+        <div class="logo">
+          <a href="/"><h3>Werner Herzog<br /><b>Foundation</b></h3></a>
+        </div>
+        <p>
+          Copyright © {footer.copyrightYear}
+          {footer.credits.map((c) => (
+            <Fragment><br />{c.prefix}{' '}<a href={c.href} target="_blank" rel="noopener" class="netlite">{c.label}</a></Fragment>
+          ))}
+          <br />
+          {footer.legal.map((l, i) => (
+            <Fragment>{i > 0 && ' | '}<a href={l.href}>{l.label}</a></Fragment>
+          ))}
+        </p>
+        <p>
+          <a href={footer.instagram} target="_blank" rel="noopener" class="insta">
+            <img src="/images/instagram.jpg" alt="Werner Herzog on Instagram" />
+          </a>
+        </p>
+      </div>
+    </div>
+    <div class="nofloat"></div>
+  </div>
+</div>

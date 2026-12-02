@@ -1,0 +1,8 @@
+/* Additions for the rebuild. The original look is in the other stylesheets. */
+
+html { scroll-behavior: smooth; }
+
+/* Subpage content area */
+.content { min-height: 40vh; }
+.content img { max-width: 100%; height: auto; }
+.placeholder-note { color: #7e7e7e; font-style: italic; }

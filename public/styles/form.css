@@ -1,0 +1,236 @@
+
+
+
+
+/*FORM */
+
+
+
+.hid {
+display:none;
+}
+
+.form p {
+	margin-left:0px!important;
+	overflow:auto;
+	clear:both;
+	float:left;
+}
+
+.form {
+	overflow:auto;
+	margin:20px 0px 20px 0px;
+}
+
+.form-a {
+	width:60%;
+	float:right;
+	padding:20px 20px 20px 20px;
+	margin:2px 0px 2px 0px;
+font-family: 'Open Sans', verdana;
+font-size:18px;
+font-weight:300;
+color:black;
+border:none;
+background-color:rgba(217,217,217,0.3);
+}
+
+.form-b {
+	position:relative;
+	width:60%;
+	float:right;
+	height:120px;
+	padding:19px;
+	
+	border:none;
+font-family: 'Open Sans', verdana;
+font-size:18px;
+font-weight:300;
+color:black;
+background-color:rgba(217,217,217,0.3);
+}
+
+.form-a:hover, .form-b:hover {
+background-color:rgba(0,0,0,0.2);
+}
+
+
+
+.form select {
+	float:right;
+	padding:19px;
+	border:none;
+font-family: 'Open Sans', verdana;
+font-size:18px;
+font-weight:300;
+color:black;
+background-color:rgba(217,217,217,0.3);
+}
+
+
+
+input[type=checkbox]
+{
+  margin-top:20px;
+  text-align:right;
+  float:right;
+}
+
+input[type=radio]
+{
+  margin-top:20px;
+}
+
+
+
+
+
+
+
+.color .form-a, .color .form-b  {
+color:white;
+}
+
+
+
+.form .button {
+	margin-right:0px;
+background:none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width:1200px) { 
+		 
+
+
+
+
+
+
+}
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width:1000px) and (orientation:portrait) {  
+
+
+
+.form{
+	width:89%;
+margin:0;
+}
+
+
+.form-a, .form-b, .form select {
+font-size:33px;
+}
+
+
+
+
+input[type=checkbox]
+{
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  margin:35px 10px 0 0;
+}
+
+input[type=radio]
+{
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+    margin:35px 10px 0 0;
+}
+
+
+
+
+
+			
+}
+
+
+

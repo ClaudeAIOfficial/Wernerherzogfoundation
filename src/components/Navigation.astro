@@ -1,0 +1,19 @@
+---
+import { nav } from '../data/site';
+---
+<div class="navigation nav-start pad3">
+  <label class="responsive_menu" for="responsive_menu"><span></span></label>
+  <input id="responsive_menu" type="checkbox" />
+  <ul class="menu">
+    {nav.map((item) => (
+      <li>
+        <a href={item.href ?? '#'}>{item.label}</a>
+        {item.children && (
+          <ul>
+            {item.children.map((child) => <li><a href={child.href}>{child.label}</a></li>)}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>

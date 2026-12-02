@@ -1,0 +1,70 @@
+---
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Homepage: full-screen background image with the intro text. */
+  home?: boolean;
+}
+const { title, description = site.description, home = false } = Astro.props;
+const pageTitle = title ? `${title} | ${site.title}` : site.title;
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <!-- No viewport meta on purpose, same as the original site; its mobile
+         CSS is sized for the default ~980px mobile viewport. -->
+    <title>{pageTitle}</title>
+    <meta name="author" content={site.author} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Original stylesheets, unchanged apart from the font path -->
+    <link rel="stylesheet" href="/styles/grid.css" />
+    <link rel="stylesheet" href="/styles/basic-style.css" />
+    <link rel="stylesheet" href="/styles/transition.css" />
+    <link rel="stylesheet" href="/styles/navigation.css" />
+    <link rel="stylesheet" href="/styles/form.css" />
+    <link rel="stylesheet" href="/styles/wh-basic-style.css" />
+    <link rel="stylesheet" href="/styles/wh-navigation.css" />
+    <!-- Additions for the rebuild -->
+    <link rel="stylesheet" href="/styles/site.css" />
+  </head>
+  <body>
+    <div class={home ? 'container bg-fullscreen' : 'container bg-sub'}>
+      <div class="container center" id="top">
+        <div class="grid-wrapper">
+          <div class="grid-1-1">
+            <div class="logo white">
+              <a href="/"><h1>Werner Herzog<br /><b>Foundation</b></h1></a>
+              <br />
+              <p>
+                {site.languages.map((l, i) => (
+                  <Fragment>{i > 0 && ' | '}<a href={l.href}>{l.label}</a></Fragment>
+                ))}
+              </p>
+            </div>
+          </div>
+          <div class="nofloat"></div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="grid-wrapper">
+          <div class="grid-1-1">
+            <div class="pad"><Navigation /></div>
+          </div>
+          <div class="nofloat"></div>
+        </div>
+      </div>
+      <slot name="hero" />
+    </div>
+    <slot />
+    <Footer />
+  </body>
+</html>

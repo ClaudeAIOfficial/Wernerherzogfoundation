@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base home>
+  <Fragment slot="hero">
+    <div class="container mobile-on">
+      <div class="grid-wrapper">
+        <div class="grid-1-1">
+          <div class="pad"><img src="/images/bg_fullscreen.jpg" alt="" /></div>
+        </div>
+        <div class="nofloat"></div>
+      </div>
+    </div>
+    <div class="container center">
+      <div class="grid-wrapper">
+        <div class="grid-1-1">
+          <div class="pad white">
+            <p>{site.intro.text}</p>
+            <div class="center"><a href={site.intro.button.href} class="button">{site.intro.button.label}</a></div>
+          </div>
+        </div>
+        <div class="nofloat"></div>
+      </div>
+    </div>
+  </Fragment>
+</Base>

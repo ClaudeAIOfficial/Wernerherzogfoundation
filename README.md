@@ -1,0 +1,79 @@
+# wernerherzog.org: Werner Herzog Foundation
+
+A static rebuild of the Werner Herzog Foundation website with [Astro](https://astro.build).
+It looks the same as the current site but is split into data, content and components
+so new content is quick to add. The output is plain HTML/CSS, which can be hosted anywhere.
+
+## Run it
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
+npm run preview   # serve dist/ locally
+```
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Menu, homepage intro text, languages, footer | `src/data/site.ts` |
+| Subpage content (Founder, Purpose, Award, Contact…) | `src/content/pages/<slug>.md` |
+| Foundation news (one file each) | `src/content/news/*.md` |
+| Layout (header, background, menu, footer) | `src/layouts/Base.astro`, `src/components/` |
+| Homepage | `src/pages/index.astro` |
+| News page | `src/pages/werner-herzog-stiftung-news.astro` (automatic) |
+| Original stylesheets (unchanged apart from the font path) | `public/styles/*.css` |
+| Rebuild additions | `public/styles/site.css` |
+| Images, font, favicon | `public/images/`, `public/fonts/`, `public/favicon.*` |
+
+URLs match the current site without `.html`, so `werner-herzog-stiftung-zweck.html`
+is now `/werner-herzog-stiftung-zweck/`. Set up redirects for the old URLs at launch.
+
+## Fill a subpage
+
+Create `src/content/pages/werner-herzog-stiftung-zweck.md`:
+
+```md
+---
+title: Purpose   # optional, overrides the title in site.ts
+---
+
+Text in **Markdown** or HTML…
+```
+
+To add a new subpage, add `{ slug, title }` to `subpages` in `src/data/site.ts`,
+then link to `/<slug>/` from the menu (`nav`) or anywhere else.
+
+## Add a news item
+
+Create `src/content/news/2026-12-15-award-ceremony.md`:
+
+```md
+---
+title: "Werner Herzog Film Award 2026"
+date: 2026-12-15
+lang: en              # en | de
+image: /images/news/award-2026.jpg   # optional
+# draft: true         # keeps it out of the build
+---
+
+Text in Markdown…
+```
+
+Put images in `public/images/news/`. Items appear newest first on the News page,
+each in the site's `newsbox` style with the small figure on top.
+
+## Changes from the original
+
+- The page now runs in standards mode (the original had no doctype). Layout
+  differences are a few pixels at most.
+- jQuery and Modernizr were removed; nothing on the page used them.
+- Footer legal links open in the same tab (the original opened them in a new tab).
+- Added favicons (`favicon.svg` turns white in dark mode, `favicon.ico`
+  fallback, `apple-touch-icon.png`).
+
+## Not migrated yet
+
+The archive only contained the English homepage, so every subpage and the German
+version (`/de/`) are placeholders until their content is added.

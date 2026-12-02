@@ -1,0 +1,208 @@
+
+/* Grid */
+
+.grid-1-1, 
+.grid-1-2,  
+.grid-2-2, 
+.grid-1-3, 
+.grid-2-3, 
+.grid-3-3, 
+.grid-1-4, 
+.grid-2-4, 
+.grid-3-4, 
+.grid-4-4 {
+	-webkit-transition: all 0.3s ease-in-out;
+ 	-moz-transition: all 0.3s ease-in-out;
+ 	-o-transition: all 0.3s ease-in-out;
+ 	transition: all 0.3s ease-in-out;
+}
+
+.grid-wrapper {
+	-webkit-transition: all 0.3s ease-in-out;
+ 	-moz-transition: all 0.3s ease-in-out;
+ 	-o-transition: all 0.3s ease-in-out;
+ 	transition: all 0.3s ease-in-out;
+}
+
+
+
+
+
+
+
+
+
+
+/* basic-styles */
+
+h1, h2, h3, h4, h5 {
+	-webkit-transition: all 0.3s ease-in-out;
+ 	-moz-transition: all 0.3s ease-in-out;
+ 	-o-transition: all 0.3s ease-in-out;
+ 	transition: all 0.3s ease-in-out;
+}
+
+p {
+	-webkit-transition: all 0.3s ease-in-out;
+ 	-moz-transition: all 0.3s ease-in-out;
+ 	-o-transition: all 0.3s ease-in-out;
+ 	transition: all 0.3s ease-in-out;
+}
+
+a {
+	-webkit-transition: all 0.3s ease-in-out;
+ 	-moz-transition: all 0.3s ease-in-out;
+ 	-o-transition: all 0.3s ease-in-out;
+ 	transition: all 0.3s ease-in-out;
+}
+
+
+
+
+
+
+/* navigation */
+
+.menu li {
+	-webkit-transition: all 0.3s ease-out;
+ 	-moz-transition: all 0.3s ease-out;
+ 	-o-transition: all 0.3s ease-out;
+ 	transition: all 0.3s ease-out;	
+}
+
+
+
+
+
+
+
+
+
+/* accordion */
+
+
+.ac-container label {
+	-webkit-transition: all 0.3s ease-out;
+ 	-moz-transition: all 0.3s ease-out;
+ 	-o-transition: all 0.3s ease-out;
+ 	transition: all 0.3s ease-out;
+}
+
+
+
+/* form */
+
+.form-a, .form-b {
+	-webkit-transition: all 0.3s ease-out;
+ 	-moz-transition: all 0.3s ease-out;
+ 	-o-transition: all 0.3s ease-out;
+ 	transition: all 0.3s ease-out;
+}
+
+
+
+/* button */
+
+.button {
+	-webkit-transition: all 0.3s ease-out;
+ 	-moz-transition: all 0.3s ease-out;
+ 	-o-transition: all 0.3s ease-out;
+ 	transition: all 0.3s ease-out;	
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width:1000px) and (orientation:portrait) {  
+			    
+
+.grid-1-1, 
+.grid-1-2,  
+.grid-2-2, 
+.grid-1-3, 
+.grid-2-3, 
+.grid-3-3, 
+.grid-1-4, 
+.grid-2-4, 
+.grid-3-4, 
+.grid-4-4 {
+	-webkit-transition: none;
+ 	-moz-transition: none;
+ 	-o-transition: none;
+ 	transition: none;
+}
+
+.grid-wrapper {
+	-webkit-transition: none;
+ 	-moz-transition: none;
+ 	-o-transition: none;
+ 	transition: none;
+}
+
+
+
+
+h1, h2, h3, h4, h5, p, a {
+	-webkit-transition: none;
+ 	-moz-transition: none;
+ 	-o-transition: none;
+ 	transition: none;
+}
+
+.ac-container label {
+		-webkit-transition: none;
+ 	-moz-transition: none;
+ 	-o-transition: none;
+ 	transition: none;
+}
+
+
+.form-a, .form-b, .button {
+		-webkit-transition: none;
+ 	-moz-transition: none;
+ 	-o-transition: none;
+ 	transition: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
