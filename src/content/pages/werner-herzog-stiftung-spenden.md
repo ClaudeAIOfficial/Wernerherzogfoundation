@@ -40,7 +40,7 @@ donation:
       address: "0xf6D606D5c468B91C483c918f2A7f9f06f675373e"
     - currency: SOL
       network: Solana
-      address:"A3KEVaYs2fAcj3KpEwAAgsLuaUyuMhARVT9RHqTxgU1X"
+      address: "A3KEVaYs2fAcj3KpEwAAgsLuaUyuMhARVT9RHqTxgU1X"
 ---
 
 <!-- DRAFT TEXT: please have the foundation confirm or replace this copy. -->
