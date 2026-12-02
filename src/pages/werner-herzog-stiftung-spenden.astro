@@ -28,7 +28,7 @@ const nothing = !showCard && !showCash && !showCrypto;
         <div class="pad content">
           <div class="donate-title-wrap">
             <h1 class="donate-title">
-              <img src="/images/donate-penguin.webp" class="donate-mascot" alt="" aria-hidden="true" width="126" height="164" />
+              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DFeZk0LqgiFcue7STVOyiCo13m/66f02ca0-0482-4f4d-a006-1a03b3ac9d23.webp" class="donate-mascot" alt="Plush penguin explorer mascot" width="210" height="220" loading="eager" decoding="async" />
               <span class="donate-title-text">{data.title}</span>
             </h1>
           </div>
@@ -97,9 +97,8 @@ const nothing = !showCard && !showCash && !showCrypto;
 
 
   <style>
-    /* Keep the penguin centered on top of the Donate title, never beside it. */
     .donate-title-wrap {
-      padding-top: 40px;
+      padding-top: 20px;
       text-align: center;
     }
     .donate-title {
@@ -111,30 +110,32 @@ const nothing = !showCard && !showCash && !showCrypto;
       margin: 0 0 10px !important;
       line-height: 1;
       text-align: center !important;
+      isolation: isolate;
     }
     .donate-title-text {
       display: block;
-      line-height: 1.1;
       position: relative;
       z-index: 1;
+      line-height: 1.1;
+      white-space: nowrap;
     }
     .donate-title img.donate-mascot {
-      position: static !important;
+      position: relative !important;
       display: block !important;
-      width: 126px !important;
-      height: 164px !important;
+      width: 210px !important;
+      height: auto !important;
       max-width: none !important;
-      margin: 0 auto -12px !important;
+      margin: 0 auto -18px !important;
       padding: 0 !important;
       object-fit: contain;
       pointer-events: none;
+      z-index: 2;
     }
     @media (max-width: 600px) {
-      .donate-title-wrap { padding-top: 25px; }
+      .donate-title-wrap { padding-top: 18px; }
       .donate-title img.donate-mascot {
-        width: 100px !important;
-        height: 130px !important;
-        margin-bottom: -10px !important;
+        width: 160px !important;
+        margin-bottom: -14px !important;
       }
     }
   </style>
