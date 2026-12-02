@@ -11,26 +11,15 @@ const { Content } = await render(entry);
 const d = data.donation ?? { crypto: [] as { currency: string; network: string; address: string }[] };
 const filled = (v?: string) => Boolean(v && v.trim());
 
-const bankRows = (
-  [
-    ['Account holder', d.accountHolder],
-    ['IBAN', d.iban],
-    ['BIC', d.bic],
-    ['Bank', d.bank],
-    ['Reference', d.reference],
-  ] as [string, string | undefined][]
-).filter(([, v]) => filled(v)) as [string, string][];
-const hasBank = filled(d.iban);
 const hasCard = filled(d.cardUrl);
 const hasCash = filled(d.cash);
 const placeholders = d.showPlaceholders ?? true;
 const allWallets = d.crypto ?? [];
 const wallets = placeholders ? allWallets : allWallets.filter((w) => filled(w.address));
 const showCard = hasCard || placeholders;
-const showBank = hasBank || placeholders;
 const showCash = hasCash || placeholders;
 const showCrypto = wallets.length > 0;
-const nothing = !showCard && !showBank && !showCash && !showCrypto;
+const nothing = !showCard && !showCash && !showCrypto;
 ---
 <Base title={data.title ?? 'Donate'}>
   <div class="container">
@@ -61,22 +50,6 @@ const nothing = !showCard && !showBank && !showCash && !showCrypto;
                   <p><span class="button button--disabled" aria-disabled="true">{d.cardLabel}</span></p>
                   <p class="small-font wallet-note">Online card payment will be available soon.</p>
                 </Fragment>
-              )}
-            </div>
-          )}
-          {showBank && (
-            <div class="pad donation-option">
-              <h2>Bank transfer</h2>
-              {hasBank ? (
-                <div class="donation-details">
-                  <table>
-                    {bankRows.map(([k, v]) => (
-                      <tr><td>{k}</td><td class={k === 'IBAN' ? 'iban' : undefined}>{v}</td></tr>
-                    ))}
-                  </table>
-                </div>
-              ) : (
-                <p class="small-font wallet-note">The bank details will be added soon.</p>
               )}
             </div>
           )}
