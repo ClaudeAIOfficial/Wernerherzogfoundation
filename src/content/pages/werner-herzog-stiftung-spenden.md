@@ -31,16 +31,16 @@ donation:
   crypto:
     - currency: BTC
       network: Bitcoin
-      address: ""
+      address: "bc1qkwhqgjcgg7hl0c687gmx5jhfk7lp64wnx704vv"
     - currency: ETH
       network: Ethereum
-      address: ""
+      address: "0xf6D606D5c468B91C483c918f2A7f9f06f675373e"
     - currency: USDC
       network: Ethereum
-      address: ""
+      address: "0xf6D606D5c468B91C483c918f2A7f9f06f675373e"
     - currency: SOL
       network: Solana
-      address: ""
+      address:"A3KEVaYs2fAcj3KpEwAAgsLuaUyuMhARVT9RHqTxgU1X"
 ---
 
 <!-- DRAFT TEXT: please have the foundation confirm or replace this copy. -->
