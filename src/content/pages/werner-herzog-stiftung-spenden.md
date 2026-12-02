@@ -22,7 +22,7 @@ donation:
 
   # Cash: where and when cash donations are accepted, e.g. a donation box at the
   # Foundation's events at the Filmmuseum München. Leave empty to hide.
-  cash: ""
+  cash: "Filmmuseum München, St.-Jakobs-Platz 1, 80331 München, Germany."
 
   # Crypto: the Foundation's own wallets. Only entries with an address are shown.
   # The address is not written into the page as text; visitors see a QR code
