@@ -9,8 +9,29 @@
   title="Fritz"
   data-mascot="Fritz"
   data-name="Fritz"
-  width="210"
-  height="220"
+  width="110"
+  height="115"
   loading="eager"
   decoding="async"
 />
+
+<style>
+  img.donate-mascot {
+    position: relative;
+    display: block;
+    width: 110px !important;
+    height: auto !important;
+    max-width: none !important;
+    margin: 0 auto -10px !important;
+    padding: 0 !important;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @media (max-width: 600px) {
+    img.donate-mascot {
+      width: 95px !important;
+      margin-bottom: -8px !important;
+    }
+  }
+</style>
