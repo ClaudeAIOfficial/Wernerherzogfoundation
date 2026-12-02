@@ -26,7 +26,12 @@ const nothing = !showCard && !showCash && !showCrypto;
     <div class="grid-wrapper">
       <div class="grid-1-1 center">
         <div class="pad content">
-          <h1>{data.title}</h1>
+          <div class="donate-title-wrap">
+            <h1 class="donate-title">
+              <img src="/images/donate-penguin.svg" class="donate-mascot" alt="" aria-hidden="true" width="126" height="164" />
+              {data.title}
+            </h1>
+          </div>
           {data.subtitle && <h2>{data.subtitle}</h2>}
           <Content />
         </div>
@@ -89,6 +94,39 @@ const nothing = !showCard && !showCash && !showCrypto;
     </div>
   )}
   {data.topButton && <TopButton />}
+
+
+  <style>
+    .donate-title-wrap {
+      padding-top: 85px;
+      text-align: center;
+    }
+    .donate-title {
+      display: inline-block;
+      position: relative;
+      isolation: isolate;
+    }
+    .donate-mascot {
+      position: absolute;
+      width: 126px;
+      height: 164px;
+      max-width: none;
+      left: -100px;
+      bottom: -7px;
+      z-index: 1;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      .donate-title-wrap { padding-top: 70px; }
+      .donate-mascot {
+        width: 91px;
+        height: 118px;
+        left: -71px;
+        bottom: -5px;
+      }
+    }
+  </style>
 
   <script is:inline>
   document.querySelectorAll('.wallet-btn').forEach(function (btn) {
