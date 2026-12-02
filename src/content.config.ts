@@ -2,6 +2,14 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** Basic format check for donation wallet addresses, so a typo fails the build instead of going live. */
+function addressLooksValid(network: string, address: string): boolean {
+  const a = address.trim();
+  if (network === 'Bitcoin') return /^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(a);
+  if (network === 'Solana') return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
+  return /^0x[0-9a-fA-F]{40}$/.test(a); // EVM networks
+}
+
 /**
  * Foundation news: one Markdown file per item in src/content/news/.
  * Shown on the News page, newest `date` first. The date only sets the order;
@@ -43,19 +51,36 @@ const pages = defineCollection({
     /** Hide the page title (the live Contact page has none). */
     hideTitle: z.boolean().default(false),
     /**
-     * Donation page only. Every field is optional: a field that is left empty
+     * Donation page only. Every field is optional: whatever is left empty
      * is not shown on the page.
      */
     donation: z
       .object({
+        // Bank transfer
         accountHolder: z.string().optional(),
         iban: z.string().optional(),
         bic: z.string().optional(),
         bank: z.string().optional(),
         reference: z.string().optional(),
-        /** Link to an online donation form (PayPal, Stripe, betterplace …). */
-        onlineUrl: z.string().optional(),
-        onlineLabel: z.string().default('Donate online'),
+        /** Credit card: link to a hosted payment page (Stripe Payment Link, PayPal, betterplace …). */
+        cardUrl: z.string().url().or(z.literal('')).optional(),
+        cardLabel: z.string().default('Donate by credit card'),
+        /** Cash: where and when cash donations are accepted (HTML allowed). */
+        cash: z.string().optional(),
+        /** Crypto wallets of the Foundation. Only entries with an address are shown. */
+        crypto: z
+          .array(
+            z
+              .object({
+                currency: z.string(), // e.g. "BTC", "ETH", "USDC"
+                network: z.enum(['Bitcoin', 'Ethereum', 'Polygon', 'Base', 'Arbitrum', 'BNB Smart Chain', 'Solana']),
+                address: z.string().default(''),
+              })
+              .refine((w) => !w.address || addressLooksValid(w.network, w.address), {
+                message: 'This address does not look like a valid address for the chosen network. Check it character by character.',
+              }),
+          )
+          .default([]),
       })
       .optional(),
   }),

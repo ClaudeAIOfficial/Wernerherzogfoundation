@@ -1,0 +1,25 @@
+---
+import QRCode from 'qrcode';
+
+interface Props {
+  currency: string;
+  network: string;
+  address: string;
+}
+const { currency, network, address } = Astro.props;
+const addr = address.trim();
+// Bitcoin wallets understand the bitcoin: URI; for other chains the plain address is the most compatible.
+const payload = network === 'Bitcoin' ? `bitcoin:${addr}` : addr;
+const svg = await QRCode.toString(payload, { type: 'svg', margin: 2, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#ffffff' } });
+// The address is not put into the HTML as plain text (simple scrapers search the
+// page source for addresses). It is stored reversed and base64-encoded and only
+// decoded in the browser when a visitor clicks "Show address".
+const encoded = Buffer.from([...addr].reverse().join(''), 'utf8').toString('base64');
+---
+<div class="wallet">
+  <p><b>{currency}</b><br /><span class="small-font">{network} network</span></p>
+  <div class="wallet-qr" role="img" aria-label={`QR code for ${currency} donations on the ${network} network`} set:html={svg} />
+  <p class="wallet-address" hidden><code></code></p>
+  <p><button type="button" class="button wallet-btn" data-a={encoded}>Show address</button></p>
+  <p class="small-font wallet-note">Only send {currency} on the {network} network to this address.</p>
+</div>

@@ -2,15 +2,41 @@
 title: Donate
 subtitle: Support the Foundation
 topButton: true
-# Bank details: fill in what applies. Empty fields are not shown.
+# Donation options. Fill in what applies; anything left empty is not shown.
+# All details must come from the Foundation itself (bank, payment provider, wallets).
 donation:
+  # Credit card: link to the Foundation's hosted payment page (Stripe Payment Link, PayPal, betterplace …)
+  cardUrl: ""
+  # cardLabel: Donate by credit card
+
+  # Bank transfer
   accountHolder: Werner Herzog Stiftung
   iban: ""
   bic: ""
   bank: ""
   reference: Donation Werner Herzog Foundation
-  onlineUrl: ""
-  # onlineLabel: Donate online
+
+  # Cash: where and when cash donations are accepted, e.g. a donation box at the
+  # Foundation's events at the Filmmuseum München. Leave empty to hide.
+  cash: ""
+
+  # Crypto: the Foundation's own wallets. Only entries with an address are shown.
+  # The address is not written into the page as text; visitors see a QR code
+  # and can reveal/copy the address with a button.
+  # network: Bitcoin | Ethereum | Polygon | Base | Arbitrum | BNB Smart Chain | Solana
+  crypto:
+    - currency: BTC
+      network: Bitcoin
+      address: ""
+    - currency: ETH
+      network: Ethereum
+      address: ""
+    - currency: USDC
+      network: Ethereum
+      address: ""
+    - currency: SOL
+      network: Solana
+      address: ""
 ---
 
 <!-- DRAFT TEXT: please have the foundation confirm or replace this copy. -->

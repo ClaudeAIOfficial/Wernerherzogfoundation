@@ -43,3 +43,12 @@ html { scroll-behavior: smooth; }
 .donation-details td { font-family: 'Open Sans', verdana; font-weight: 300; font-size: 16px; line-height: 25px; padding: 4px 16px 4px 0; vertical-align: top; }
 .donation-details td:first-child { font-weight: 600; white-space: nowrap; }
 .donation-details .iban { letter-spacing: 1px; white-space: nowrap; }
+
+/* Donation options */
+.donation-option { padding-bottom: 10px; }
+.wallets { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin: 20px 0; }
+.wallet { width: 240px; text-align: center; }
+.wallet-qr svg { width: 200px; height: 200px; display: block; margin: 0 auto; background: #fff; }
+.wallet-address code { font-size: 12px; word-break: break-all; background: #fff; padding: 6px 8px; display: inline-block; }
+button.button { font: inherit; cursor: pointer; background: transparent; }
+.wallet-note { color: #7e7e7e !important; }

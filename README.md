@@ -24,7 +24,7 @@ npm run preview   # serve dist/ locally
 | Award page intro text | `src/content/pages/werner-herzog-stiftung-filmpreis.md` |
 | Governing Body (names, roles, photos, order) | `src/content/board.yaml`, photos in `public/images/board/` |
 | Contact e-mail for the "Send E-Mail" button | `contactEmail` in `src/data/site.ts` |
-| Donation page: text, bank details, online donation link | `src/content/pages/werner-herzog-stiftung-spenden.md` |
+| Donation page: text, card link, bank details, cash, crypto wallets | `src/content/pages/werner-herzog-stiftung-spenden.md` |
 | Layout (header, background, menu, footer) | `src/layouts/Base.astro`, `src/components/` |
 | Homepage | `src/pages/index.astro` |
 | News page | `src/pages/werner-herzog-stiftung-news.astro` (automatic) |
@@ -98,6 +98,23 @@ The year then appears at the top of the Award page with its "more" button, and i
 own page is generated automatically. A year without body text shows the summary and
 a placeholder note.
 
+## Donation page
+
+All options are set at the top of `src/content/pages/werner-herzog-stiftung-spenden.md`.
+Anything left empty is hidden, so options can go live one at a time.
+
+- **Credit card:** `cardUrl` is a link to a hosted payment page (Stripe Payment
+  Link, PayPal, betterplace …). Card details never touch this site.
+- **Bank transfer:** `iban`, `bic`, `bank`, `reference`.
+- **Cash:** `cash` is a short text saying where cash donations are accepted.
+- **Crypto:** one entry per wallet (`currency`, `network`, `address`). The page shows
+  a QR code generated at build time. The address is not written into the HTML as
+  text; visitors click "Show address" / "Copy address" to get it. This keeps it away
+  from simple scrapers. It is not real protection, because the QR code can be decoded
+  and the address is public on the blockchain anyway. The build fails if an address
+  does not match the network's format, so typos cannot go live. Only use addresses
+  the Foundation has confirmed in writing, and keep this repository private.
+
 ## Changes from the original
 
 - The page now runs in standards mode (the original had no doctype). Layout
@@ -117,8 +134,9 @@ Still to do:
 - profile texts of the board members, text of the award-year pages and of the
   pages behind the News "more" buttons
 - the contact e-mail address (`contactEmail` in `src/data/site.ts`)
-- Donate page: the foundation's bank details and/or online donation link, and
-  approval of the draft text (`src/content/pages/werner-herzog-stiftung-spenden.md`)
+- Donate page (`src/content/pages/werner-herzog-stiftung-spenden.md`): the
+  Foundation's card payment link, bank details, cash location and crypto wallet
+  addresses, and approval of the draft text
 - the German version (`/de/`)
 
 The board photos and the news images were cut from screenshots of the live site.

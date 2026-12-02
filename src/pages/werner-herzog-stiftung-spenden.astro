@@ -2,21 +2,29 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TopButton from '../components/TopButton.astro';
+import CryptoWallet from '../components/CryptoWallet.astro';
 
 const entry = await getEntry('pages', 'werner-herzog-stiftung-spenden');
 if (!entry) throw new Error('Missing src/content/pages/werner-herzog-stiftung-spenden.md');
 const { data } = entry;
 const { Content } = await render(entry);
-const d = data.donation ?? {};
-const rows = [
-  ['Account holder', d.accountHolder],
-  ['IBAN', d.iban],
-  ['BIC', d.bic],
-  ['Bank', d.bank],
-  ['Reference', d.reference],
-].filter(([, v]) => v && String(v).trim()) as [string, string][];
-const hasBank = Boolean(d.iban && d.iban.trim());
-const online = d.onlineUrl && d.onlineUrl.trim();
+const d = data.donation ?? { crypto: [] as { currency: string; network: string; address: string }[] };
+const filled = (v?: string) => Boolean(v && v.trim());
+
+const bankRows = (
+  [
+    ['Account holder', d.accountHolder],
+    ['IBAN', d.iban],
+    ['BIC', d.bic],
+    ['Bank', d.bank],
+    ['Reference', d.reference],
+  ] as [string, string | undefined][]
+).filter(([, v]) => filled(v)) as [string, string][];
+const hasBank = filled(d.iban);
+const hasCard = filled(d.cardUrl);
+const hasCash = filled(d.cash);
+const wallets = (d.crypto ?? []).filter((w) => filled(w.address));
+const nothing = !hasBank && !hasCard && !hasCash && wallets.length === 0;
 ---
 <Base title={data.title ?? 'Donate'}>
   <div class="container">
@@ -31,39 +39,86 @@ const online = d.onlineUrl && d.onlineUrl.trim();
       <div class="nofloat"></div>
     </div>
   </div>
-  {(hasBank || online) && (
+
+  {!nothing && (
     <div class="container color">
       <div class="grid-wrapper">
         <div class="grid-1-1 center">
-          <div class="pad">
-            {hasBank && (
-              <Fragment>
-                <h2>Bank transfer</h2>
-                <div class="donation-details">
-                  <table>
-                    {rows.map(([k, v]) => (
-                      <tr><td>{k}</td><td class={k === 'IBAN' ? 'iban' : undefined}>{v}</td></tr>
-                    ))}
-                  </table>
-                </div>
-              </Fragment>
-            )}
-            {online && (
-              <p><a href={online} class="button" target="_blank" rel="noopener">{d.onlineLabel}</a></p>
-            )}
-          </div>
+          {hasCard && (
+            <div class="pad donation-option">
+              <h2>Credit card</h2>
+              <p>Donate securely online by credit card.</p>
+              <p><a href={d.cardUrl} class="button" target="_blank" rel="noopener">{d.cardLabel}</a></p>
+            </div>
+          )}
+          {hasBank && (
+            <div class="pad donation-option">
+              <h2>Bank transfer</h2>
+              <div class="donation-details">
+                <table>
+                  {bankRows.map(([k, v]) => (
+                    <tr><td>{k}</td><td class={k === 'IBAN' ? 'iban' : undefined}>{v}</td></tr>
+                  ))}
+                </table>
+              </div>
+            </div>
+          )}
+          {wallets.length > 0 && (
+            <div class="pad donation-option">
+              <h2>Crypto</h2>
+              <p>Scan the QR code with your wallet app, or reveal and copy the address.</p>
+              <div class="wallets">
+                {wallets.map((w) => <CryptoWallet currency={w.currency} network={w.network} address={w.address} />)}
+              </div>
+              <p class="small-font">Please check the address in your wallet before sending. The Werner Herzog Foundation will never ask you
+                for crypto by e-mail, private message or social media, and has no token or coin of its own.</p>
+            </div>
+          )}
+          {hasCash && (
+            <div class="pad donation-option">
+              <h2>Cash</h2>
+              <p set:html={d.cash} />
+            </div>
+          )}
         </div>
         <div class="nofloat"></div>
       </div>
     </div>
   )}
-  {!hasBank && !online && (
+
+  {nothing && (
     <div class="container center">
       <div class="grid-wrapper"><div class="grid-1-1"><div class="pad">
-        <p class="placeholder-note">Bank details or an online donation link have not been added yet.
+        <p class="placeholder-note">No donation options have been added yet.
           Fill them in at the top of <code>src/content/pages/werner-herzog-stiftung-spenden.md</code>.</p>
       </div></div></div>
     </div>
   )}
   {data.topButton && <TopButton />}
+
+  <script is:inline>
+  document.querySelectorAll('.wallet-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wallet = btn.closest('.wallet');
+      var box = wallet.querySelector('.wallet-address');
+      var addr = atob(btn.getAttribute('data-a')).split('').reverse().join('');
+      if (box.hidden) {
+        box.querySelector('code').textContent = addr;
+        box.hidden = false;
+        btn.textContent = 'Copy address';
+        return;
+      }
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy address'; }, 2000);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(addr).then(done, function () {});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(box.querySelector('code'));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+    });
+  });
+  </script>
 </Base>
