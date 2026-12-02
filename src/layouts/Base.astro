@@ -69,6 +69,6 @@ const pageTitle = title ? `${title} | ${site.title}` : site.title;
       <slot name="hero" />
     </div>
     <slot />
-    <Footer />
+    <Footer compact={!home} />
   </body>
 </html>

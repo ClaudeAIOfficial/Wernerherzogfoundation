@@ -59,7 +59,8 @@ export const nav: NavItem[] = [
 /**
  * Subpages. Their content was not in the saved homepage, so each one
  * renders a placeholder until src/content/pages/<slug>.md exists (see README).
- * The News page is generated from src/content/news/ and is not listed here.
+ * The News page (src/content/news/) and the Award pages (src/content/awards/)
+ * have their own templates and are not listed here.
  * Slugs match the current site's URLs (without .html).
  */
 export const subpages: { slug: string; title: string }[] = [
@@ -67,7 +68,6 @@ export const subpages: { slug: string; title: string }[] = [
   { slug: 'werner-herzog-stiftung-zweck', title: 'Purpose' },
   { slug: 'werner-herzog-stiftung-organe', title: 'Governing Body' },
   { slug: 'werner-herzog-stiftung-gemeinnuetzigkeit', title: 'Civil-law Foundation with Legal Capacity' },
-  { slug: 'werner-herzog-stiftung-filmpreis', title: 'Award' },
   { slug: 'werner-herzog-stiftung-partner-filmmuseum', title: 'Film Archive Munich' },
   { slug: 'werner-herzog-stiftung-partner-kinemathek', title: 'Stiftung Deutsche Kinemathek' },
   { slug: 'werner-herzog-stiftung-kontakt', title: 'Contact' },

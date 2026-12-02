@@ -1,0 +1,37 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const intro = await getEntry('pages', 'werner-herzog-stiftung-filmpreis');
+const Intro = intro ? (await render(intro)).Content : null;
+const awards = (await getCollection('awards')).sort((a, b) => b.data.year - a.data.year);
+---
+<Base title="Award">
+  <div class="container">
+    <div class="grid-wrapper">
+      <div class="grid-1-1 center">
+        <div class="pad">
+          <h1>{intro?.data.title ?? 'Award'}</h1>
+          {Intro && <Intro />}
+          {awards.map(({ data }) => (
+            <div class="newsbox">
+              <p><b>Award {data.year}</b> <br /><Fragment set:html={data.summary} /></p>
+              {data.images.length === 1 && (
+                <p><img src={data.images[0].src} class="award-img" alt="" /></p>
+              )}
+              {data.images.length > 1 && (
+                <p>
+                  {data.images.map((img) => (
+                    <span class="award-pair"><img src={img.src} alt="" /><br />{img.caption}</span>
+                  ))}
+                </p>
+              )}
+              <p><a href={`/werner-herzog-stiftung-filmpreis-${data.year}/`} class="button">more</a></p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="nofloat"></div>
+    </div>
+  </div>
+</Base>

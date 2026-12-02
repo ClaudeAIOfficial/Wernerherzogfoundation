@@ -20,6 +20,8 @@ npm run preview   # serve dist/ locally
 | Menu, homepage intro text, languages, footer | `src/data/site.ts` |
 | Subpage content (Founder, Purpose, Award, Contact…) | `src/content/pages/<slug>.md` |
 | Foundation news (one file each) | `src/content/news/*.md` |
+| Film Award winners (one file per year) | `src/content/awards/<year>.md` |
+| Award page intro text | `src/content/pages/werner-herzog-stiftung-filmpreis.md` |
 | Layout (header, background, menu, footer) | `src/layouts/Base.astro`, `src/components/` |
 | Homepage | `src/pages/index.astro` |
 | News page | `src/pages/werner-herzog-stiftung-news.astro` (automatic) |
@@ -64,6 +66,28 @@ Text in Markdown…
 Put images in `public/images/news/`. Items appear newest first on the News page,
 each in the site's `newsbox` style with the small figure on top.
 
+## Add an award year
+
+Create `src/content/awards/2027.md` and put the photo in `public/images/award/`:
+
+```md
+---
+year: 2027
+summary: "The Werner Herzog Film Award 2027 goes to … for the film …"
+images:
+  - src: /images/award/winner-2027.jpg
+  # two winners: add a second image with a caption each
+  #  - src: /images/award/second.jpg
+  #    caption: "NAME"
+---
+
+Text for the year's own page (/werner-herzog-stiftung-filmpreis-2027/), in Markdown or HTML.
+```
+
+The year then appears at the top of the Award page with its "more" button, and its
+own page is generated automatically. A year without body text shows the summary and
+a placeholder note.
+
 ## Changes from the original
 
 - The page now runs in standards mode (the original had no doctype). Layout
@@ -75,5 +99,7 @@ each in the site's `newsbox` style with the small figure on top.
 
 ## Not migrated yet
 
-The archive only contained the English homepage, so every subpage and the German
-version (`/de/`) are placeholders until their content is added.
+Done: homepage and Award page (all winners 2016–2026 with photos).
+
+Still placeholders: the other subpages, the text of the eleven award-year pages,
+and the German version (`/de/`).

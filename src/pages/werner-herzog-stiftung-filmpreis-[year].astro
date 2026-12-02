@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const awards = await getCollection('awards');
+  return awards.map((entry) => ({ params: { year: String(entry.data.year) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const hasBody = entry.body?.trim().length;
+---
+<Base title={`Award ${data.year}`}>
+  <div class="container">
+    <div class="grid-wrapper">
+      <div class="grid-1-1 center">
+        <div class="pad content">
+          <h1>Award {data.year}</h1>
+          {hasBody ? (
+            <Content />
+          ) : (
+            <Fragment>
+              <p><Fragment set:html={data.summary} /></p>
+              <p class="placeholder-note">
+                Full content for this year has not been migrated yet.
+                Add it below the frontmatter in <code>src/content/awards/{data.year}.md</code>.
+              </p>
+            </Fragment>
+          )}
+          <p><a href="/werner-herzog-stiftung-filmpreis/" class="button">All awards</a></p>
+        </div>
+      </div>
+      <div class="nofloat"></div>
+    </div>
+  </div>
+</Base>

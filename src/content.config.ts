@@ -30,4 +30,21 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { news, pages };
+/**
+ * Werner Herzog Film Award: one file per year in src/content/awards/<year>.md.
+ * The frontmatter feeds the list on the Award page; the Markdown body is the
+ * year's own page (/werner-herzog-stiftung-filmpreis-<year>/).
+ */
+const awards = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/awards' }),
+  schema: z.object({
+    year: z.number().int(),
+    /** Short text on the Award page. Simple HTML such as <br> is allowed. */
+    summary: z.string(),
+    images: z
+      .array(z.object({ src: z.string(), caption: z.string().optional() }))
+      .default([]),
+  }),
+});
+
+export const collections = { news, pages, awards };
