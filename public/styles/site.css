@@ -28,3 +28,18 @@ html { scroll-behavior: smooth; }
 .news img { max-width: 100%; height: auto; }
 .news .video { margin: 10px auto 20px; max-width: 640px; }
 .news .video iframe { display: block; margin: 0 auto; max-width: 100%; }
+
+/* Menu: share the width between however many items the menu has
+   (the original CSS was fixed at five items of 20%). */
+.menu > li { width: calc(100% / var(--nav-count, 5)); }
+.menu li ul { width: calc(100% / var(--nav-count, 5)); }
+@media only screen and (max-width: 1000px) and (orientation: portrait) {
+  .menu > li, .menu li ul { width: 100%; }
+}
+
+/* Donation page */
+.donation-details { display: inline-block; text-align: left; margin: 10px auto 30px; }
+.donation-details table { border-collapse: collapse; }
+.donation-details td { font-family: 'Open Sans', verdana; font-weight: 300; font-size: 16px; line-height: 25px; padding: 4px 16px 4px 0; vertical-align: top; }
+.donation-details td:first-child { font-weight: 600; white-space: nowrap; }
+.donation-details .iban { letter-spacing: 1px; white-space: nowrap; }

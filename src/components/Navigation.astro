@@ -7,7 +7,7 @@ interface Props {
 }
 const { intro = false } = Astro.props;
 ---
-<div class={intro ? 'navigation nav-start pad3' : 'navigation pad4'}>
+<div class={intro ? 'navigation nav-start pad3' : 'navigation pad4'} style={`--nav-count: ${nav.length}`}>
   <label class="responsive_menu" for="responsive_menu"><span></span></label>
   <input id="responsive_menu" type="checkbox" />
   <ul class="menu">

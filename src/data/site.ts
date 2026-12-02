@@ -55,6 +55,7 @@ export const nav: NavItem[] = [
       { label: 'Stiftung Deutsche Kinemathek', href: '/werner-herzog-stiftung-partner-kinemathek/' },
     ],
   },
+  { label: 'Donate', href: '/werner-herzog-stiftung-spenden/' },
   { label: 'Contact', href: '/werner-herzog-stiftung-kontakt/' },
 ];
 

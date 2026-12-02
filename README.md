@@ -24,6 +24,7 @@ npm run preview   # serve dist/ locally
 | Award page intro text | `src/content/pages/werner-herzog-stiftung-filmpreis.md` |
 | Governing Body (names, roles, photos, order) | `src/content/board.yaml`, photos in `public/images/board/` |
 | Contact e-mail for the "Send E-Mail" button | `contactEmail` in `src/data/site.ts` |
+| Donation page: text, bank details, online donation link | `src/content/pages/werner-herzog-stiftung-spenden.md` |
 | Layout (header, background, menu, footer) | `src/layouts/Base.astro`, `src/components/` |
 | Homepage | `src/pages/index.astro` |
 | News page | `src/pages/werner-herzog-stiftung-news.astro` (automatic) |
@@ -116,6 +117,8 @@ Still to do:
 - profile texts of the board members, text of the award-year pages and of the
   pages behind the News "more" buttons
 - the contact e-mail address (`contactEmail` in `src/data/site.ts`)
+- Donate page: the foundation's bank details and/or online donation link, and
+  approval of the draft text (`src/content/pages/werner-herzog-stiftung-spenden.md`)
 - the German version (`/de/`)
 
 The board photos and the news images were cut from screenshots of the live site.

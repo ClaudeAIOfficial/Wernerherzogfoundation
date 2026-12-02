@@ -42,6 +42,22 @@ const pages = defineCollection({
     topButton: z.boolean().default(false),
     /** Hide the page title (the live Contact page has none). */
     hideTitle: z.boolean().default(false),
+    /**
+     * Donation page only. Every field is optional: a field that is left empty
+     * is not shown on the page.
+     */
+    donation: z
+      .object({
+        accountHolder: z.string().optional(),
+        iban: z.string().optional(),
+        bic: z.string().optional(),
+        bank: z.string().optional(),
+        reference: z.string().optional(),
+        /** Link to an online donation form (PayPal, Stripe, betterplace …). */
+        onlineUrl: z.string().optional(),
+        onlineLabel: z.string().default('Donate online'),
+      })
+      .optional(),
   }),
 });
 
