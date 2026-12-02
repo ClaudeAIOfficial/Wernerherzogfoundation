@@ -10,7 +10,7 @@ donation:
   showPlaceholders: true
 
   # Credit card: link to the Foundation's hosted payment page (Stripe Payment Link, PayPal, betterplace …)
-  cardUrl: ""
+  cardUrl: "https://www.paypal.com/donate/?hosted_button_id=ZVPNSVRAV8P26"
   # cardLabel: Donate by credit card
 
   # Bank transfer
