@@ -3,6 +3,7 @@ import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TopButton from '../components/TopButton.astro';
 import CryptoWallet from '../components/CryptoWallet.astro';
+import Fritz from '../components/Fritz.astro';
 
 const entry = await getEntry('pages', 'werner-herzog-stiftung-spenden');
 if (!entry) throw new Error('Missing src/content/pages/werner-herzog-stiftung-spenden.md');
@@ -28,7 +29,7 @@ const nothing = !showCard && !showCash && !showCrypto;
         <div class="pad content">
           <div class="donate-title-wrap">
             <h1 class="donate-title">
-              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3DFeZk0LqgiFcue7STVOyiCo13m/66f02ca0-0482-4f4d-a006-1a03b3ac9d23.webp" class="donate-mascot" alt="Plush penguin explorer mascot" width="210" height="220" loading="eager" decoding="async" />
+              <Fritz />
               <span class="donate-title-text">{data.title}</span>
             </h1>
           </div>
