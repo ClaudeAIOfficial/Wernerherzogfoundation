@@ -56,6 +56,11 @@ const pages = defineCollection({
      */
     donation: z
       .object({
+        /**
+         * Show options whose details are still missing, with placeholders
+         * ("will be added soon"). Set to false to hide them (e.g. at launch).
+         */
+        showPlaceholders: z.boolean().default(true),
         // Bank transfer
         accountHolder: z.string().optional(),
         iban: z.string().optional(),

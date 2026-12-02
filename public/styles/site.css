@@ -46,9 +46,12 @@ html { scroll-behavior: smooth; }
 
 /* Donation options */
 .donation-option { padding-bottom: 10px; }
-.wallets { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin: 20px 0; }
-.wallet { width: 240px; text-align: center; }
-.wallet-qr svg { width: 200px; height: 200px; display: block; margin: 0 auto; background: #fff; }
+.wallets { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 20px 0; }
+.wallet { width: 210px; text-align: center; }
+.wallet-qr svg { width: 190px; height: 190px; display: block; margin: 0 auto; background: #fff; }
 .wallet-address code { font-size: 12px; word-break: break-all; background: #fff; padding: 6px 8px; display: inline-block; }
 button.button { font: inherit; cursor: pointer; background: transparent; }
 .wallet-note { color: #7e7e7e !important; }
+.wallet-qr--empty { width: 190px; height: 190px; margin: 0 auto; border: 2px dashed #c8c8c8; background: #fff; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.wallet-qr--empty span { font-family: 'Open Sans', verdana; font-weight: 300; font-size: 14px; line-height: 20px; color: #9a9a9a; text-align: center; }
+.button--disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }

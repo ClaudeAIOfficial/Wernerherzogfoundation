@@ -5,6 +5,10 @@ topButton: true
 # Donation options. Fill in what applies; anything left empty is not shown.
 # All details must come from the Foundation itself (bank, payment provider, wallets).
 donation:
+  # true: options without details show a placeholder ("will be added soon").
+  # false: options without details are hidden.
+  showPlaceholders: true
+
   # Credit card: link to the Foundation's hosted payment page (Stripe Payment Link, PayPal, betterplace …)
   cardUrl: ""
   # cardLabel: Donate by credit card

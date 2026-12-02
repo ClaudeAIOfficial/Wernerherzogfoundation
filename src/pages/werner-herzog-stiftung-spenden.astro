@@ -23,8 +23,14 @@ const bankRows = (
 const hasBank = filled(d.iban);
 const hasCard = filled(d.cardUrl);
 const hasCash = filled(d.cash);
-const wallets = (d.crypto ?? []).filter((w) => filled(w.address));
-const nothing = !hasBank && !hasCard && !hasCash && wallets.length === 0;
+const placeholders = d.showPlaceholders ?? true;
+const allWallets = d.crypto ?? [];
+const wallets = placeholders ? allWallets : allWallets.filter((w) => filled(w.address));
+const showCard = hasCard || placeholders;
+const showBank = hasBank || placeholders;
+const showCash = hasCash || placeholders;
+const showCrypto = wallets.length > 0;
+const nothing = !showCard && !showBank && !showCash && !showCrypto;
 ---
 <Base title={data.title ?? 'Donate'}>
   <div class="container">
@@ -44,26 +50,37 @@ const nothing = !hasBank && !hasCard && !hasCash && wallets.length === 0;
     <div class="container color">
       <div class="grid-wrapper">
         <div class="grid-1-1 center">
-          {hasCard && (
+          {showCard && (
             <div class="pad donation-option">
               <h2>Credit card</h2>
               <p>Donate securely online by credit card.</p>
-              <p><a href={d.cardUrl} class="button" target="_blank" rel="noopener">{d.cardLabel}</a></p>
+              {hasCard ? (
+                <p><a href={d.cardUrl} class="button" target="_blank" rel="noopener">{d.cardLabel}</a></p>
+              ) : (
+                <Fragment>
+                  <p><span class="button button--disabled" aria-disabled="true">{d.cardLabel}</span></p>
+                  <p class="small-font wallet-note">Online card payment will be available soon.</p>
+                </Fragment>
+              )}
             </div>
           )}
-          {hasBank && (
+          {showBank && (
             <div class="pad donation-option">
               <h2>Bank transfer</h2>
-              <div class="donation-details">
-                <table>
-                  {bankRows.map(([k, v]) => (
-                    <tr><td>{k}</td><td class={k === 'IBAN' ? 'iban' : undefined}>{v}</td></tr>
-                  ))}
-                </table>
-              </div>
+              {hasBank ? (
+                <div class="donation-details">
+                  <table>
+                    {bankRows.map(([k, v]) => (
+                      <tr><td>{k}</td><td class={k === 'IBAN' ? 'iban' : undefined}>{v}</td></tr>
+                    ))}
+                  </table>
+                </div>
+              ) : (
+                <p class="small-font wallet-note">The bank details will be added soon.</p>
+              )}
             </div>
           )}
-          {wallets.length > 0 && (
+          {showCrypto && (
             <div class="pad donation-option">
               <h2>Crypto</h2>
               <p>Scan the QR code with your wallet app, or reveal and copy the address.</p>
@@ -74,10 +91,14 @@ const nothing = !hasBank && !hasCard && !hasCash && wallets.length === 0;
                 for crypto by e-mail, private message or social media, and has no token or coin of its own.</p>
             </div>
           )}
-          {hasCash && (
+          {showCash && (
             <div class="pad donation-option">
               <h2>Cash</h2>
-              <p set:html={d.cash} />
+              {hasCash ? (
+                <p set:html={d.cash} />
+              ) : (
+                <p class="small-font wallet-note">Information on where to donate in cash will be added soon.</p>
+              )}
             </div>
           )}
         </div>

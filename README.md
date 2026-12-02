@@ -100,8 +100,11 @@ a placeholder note.
 
 ## Donation page
 
+Step-by-step guide for the Foundation: [DONATIONS.md](DONATIONS.md).
+
 All options are set at the top of `src/content/pages/werner-herzog-stiftung-spenden.md`.
-Anything left empty is hidden, so options can go live one at a time.
+While details are missing, each option shows a "will be added soon" placeholder
+(`showPlaceholders: false` hides them instead).
 
 - **Credit card:** `cardUrl` is a link to a hosted payment page (Stripe Payment
   Link, PayPal, betterplace …). Card details never touch this site.
