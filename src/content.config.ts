@@ -4,16 +4,20 @@ import { z } from 'astro/zod';
 
 /**
  * Foundation news: one Markdown file per item in src/content/news/.
- * Shown on the News page, newest first.
+ * Shown on the News page, newest `date` first. The date only sets the order;
+ * the visible heading is `label`.
  */
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: z.object({
-    title: z.string(),
+    /** Bold heading, e.g. "December 2026" or "Award 2026". */
+    label: z.string(),
+    /** Line directly under the heading. */
+    subtitle: z.string().optional(),
     date: z.coerce.date(),
-    lang: z.enum(['en', 'de']).default('en'),
-    /** Optional image shown above the text, e.g. /images/news/my-photo.jpg */
-    image: z.string().optional(),
+    /** Link for the "more" button (internal path or full URL). */
+    more: z.string().optional(),
+    moreLabel: z.string().default('more'),
     /** Set to true to keep a draft out of the build. */
     draft: z.boolean().default(false),
   }),

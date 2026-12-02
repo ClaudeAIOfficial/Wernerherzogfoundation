@@ -23,3 +23,8 @@ html { scroll-behavior: smooth; }
 .board-chair img { width: 22%; min-width: 200px; margin: 0 auto; }
 .board-chair { width: 100%; }
 .board-profile-img { width: 300px; max-width: 100%; }
+
+/* News */
+.news img { max-width: 100%; height: auto; }
+.news .video { margin: 10px auto 20px; max-width: 640px; }
+.news .video iframe { display: block; margin: 0 auto; max-width: 100%; }

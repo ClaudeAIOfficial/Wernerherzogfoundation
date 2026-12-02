@@ -75,4 +75,17 @@ export const subpages: { slug: string; title: string }[] = [
   { slug: 'impressum', title: 'Impressum' },
   { slug: 'datenschutz', title: 'Datenschutz' },
   { slug: 'de', title: 'Werner Herzog Stiftung (Deutsch)' },
+  // Pages behind the "more" buttons on the News page
+  { slug: 'werner-herzog-stiftung-azores-workshop-2026', title: 'Workshop 2026' },
+  { slug: 'werner-herzog-stiftung-venice-filmfestival-golden-lion-2025', title: 'Golden Lion for Lifetime Achievement, Venice 2025' },
+  { slug: 'werner-herzog-stiftung-la-palma-workshop-2024', title: 'Workshop 2024' },
+  { slug: 'werner-herzog-stiftung-news-10', title: 'Weekend of the Werner Herzog Foundation, October 2022' },
+  { slug: 'werner-herzog-stiftung-news-9', title: 'Jeder für sich und Gott gegen alle' },
+  { slug: 'werner-herzog-stiftung-news-8', title: 'Werner Herzog: A Deutsche Kinemathek exhibition' },
+  { slug: 'werner-herzog-stiftung-news-7', title: 'Academy Awards 2021' },
+  { slug: 'werner-herzog-stiftung-news-6', title: 'Werner Herzog Filmstunden' },
+  { slug: 'werner-herzog-stiftung-news-5', title: 'European Film Awards' },
+  { slug: 'werner-herzog-stiftung-news-3', title: 'Board of Trustees of the Werner Herzog Foundation' },
+  { slug: 'werner-herzog-stiftung-news-2', title: 'First constitutive session' },
+  { slug: 'werner-herzog-stiftung-news-1', title: 'Werner Herzog Foundation established' },
 ];

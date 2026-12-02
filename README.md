@@ -56,22 +56,24 @@ then link to `/<slug>/` from the menu (`nav`) or anywhere else.
 
 ## Add a news item
 
-Create `src/content/news/2026-12-15-award-ceremony.md`:
+Create `src/content/news/2027-01-10-my-news.md` and put images in `public/images/news/`:
 
 ```md
 ---
-title: "Werner Herzog Film Award 2026"
-date: 2026-12-15
-lang: en              # en | de
-image: /images/news/award-2026.jpg   # optional
-# draft: true         # keeps it out of the build
+label: "January 2027"                 # bold heading
+subtitle: "Events of the Werner Herzog Foundation"   # optional line under it
+date: 2027-01-10                      # only sets the order (newest first)
+more: /werner-herzog-stiftung-filmpreis-2027/          # optional "more" button (path or URL)
+# moreLabel: more                     # button text, default "more"
+# draft: true                         # keeps it out of the build
 ---
 
-Text in Markdown…
+<p><b>Friday, January 15, 2027, 7 pm</b><br>Screening of …</p>
+
+<p><img src="/images/news/my-image.jpg" style="width:400px" alt=""></p>
 ```
 
-Put images in `public/images/news/`. Items appear newest first on the News page,
-each in the site's `newsbox` style with the small figure on top.
+Videos: paste the YouTube/Vimeo embed inside `<div class="video">…</div>`.
 
 ## Add an award year
 
@@ -106,15 +108,17 @@ a placeholder note.
 
 ## Not migrated yet
 
-Done: homepage, Founder, Purpose, Governing Body, Civil-law Foundation, Award
-(2016–2026), both Partner pages and Contact.
+Done: homepage, Founder, Purpose, Governing Body, Civil-law Foundation, News
+(all 23 entries), Award (2016–2026), both Partner pages and Contact.
 
 Still to do:
-- News (the screenshots were too small to read)
 - Impressum and Datenschutz
-- profile texts of the board members and text of the award-year pages
+- profile texts of the board members, text of the award-year pages and of the
+  pages behind the News "more" buttons
 - the contact e-mail address (`contactEmail` in `src/data/site.ts`)
 - the German version (`/de/`)
 
-The board photos were cut from screenshots of the live site. Replace them with the
-original files from the client when available (same file names in `public/images/board/`).
+The board photos and the news images were cut from screenshots of the live site.
+Replace them with the original files from the client when available, using the same
+file names (`public/images/board/`, `public/images/news/`; the news images already
+use the live site's file names).
